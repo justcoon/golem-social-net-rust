@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-export const API_BASE_URL = '/api/v1/social-net';
+const API_PREFIX = import.meta.env.DEV ? '/api' : '';
+export const API_BASE_URL = `${API_PREFIX}/v1/social-net`;
 
 export const apiClient = axios.create({
     baseURL: API_BASE_URL,
@@ -240,15 +241,15 @@ async function streamUpdates<T>(
         throw new Error('Missing Location header from stream session creation');
     }
 
-    // Resolve session path ensuring Vite /api proxy prefix
+    // Resolve session path ensuring Vite /api proxy prefix in dev mode
     let sessionPath = location;
     try {
         if (sessionPath.startsWith('http://') || sessionPath.startsWith('https://')) {
             sessionPath = new URL(sessionPath).pathname;
         }
     } catch {}
-    if (!sessionPath.startsWith('/api')) {
-        sessionPath = `/api${sessionPath.startsWith('/') ? '' : '/'}${sessionPath}`;
+    if (API_PREFIX && !sessionPath.startsWith(API_PREFIX)) {
+        sessionPath = `${API_PREFIX}${sessionPath.startsWith('/') ? '' : '/'}${sessionPath}`;
     }
 
     const slotUrl = `${sessionPath}/streams/updates?live=sse&offset=-1`;

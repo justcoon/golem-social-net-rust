@@ -32,6 +32,18 @@ components:
     presets:
       local:
         default: true
+    buildMergeMode: prepend
+    build:
+      - command: npx vite build
+        dir: frontend
+        sources: ["src/**/*", "index.html", "package.json"]
+        targets: ["dist/**/*"]
+agents:
+  WebFrontend:
+    files:
+      - sourcePath: ./frontend/dist
+        targetPath: /frontend
+        permissions: read-only
 mcp:
   deployments:
     local:
@@ -56,3 +68,4 @@ httpApi:
         UserTimelineUpdatesAgent: {}
         UserChatsUpdatesStreamAgent: {}
         UserTimelineUpdatesStreamAgent: {}
+        WebFrontend: {}
