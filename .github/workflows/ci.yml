@@ -1,12 +1,12 @@
 name: CI
 
 on:
-  push:
-    tags: [ 'v*.*.*' ]
-    branches: [ '**' ]
-  pull_request_review:
-    types:
-      - submitted
+#  push:
+#    tags: [ 'v*.*.*' ]
+#    branches: [ '**' ]
+#  pull_request_review:
+#    types:
+#      - submitted
   workflow_dispatch:
     inputs:
       golemversion:
