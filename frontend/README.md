@@ -24,10 +24,8 @@ npm install
 
 ## Backend Configuration
 
-The frontend development server includes a proxy configuration for API requests.
-
-- **Backend Port**: `9006` (configured in `vite.config.ts`)
-- **Proxy**: Requests to `/api` are automatically proxied to `http://localhost:9006`.
+- **Golem-Hosted (Default)**: `golem build` runs `npx vite build` and `WebFrontend` serves the production bundle directly from `http://localhost:9006/`. API calls go directly to `/v1/social-net`.
+- **Vite Dev Server**: For local frontend development with hot-reload, `vite.config.ts` proxies `/api` requests to `http://localhost:9006` (`npm run dev` on `http://localhost:3000`).
 
 Ensure your Golem backend is running and listening on port `9006` for the frontend to function correctly.
 
@@ -36,7 +34,7 @@ Ensure your Golem backend is running and listening on port `9006` for the fronte
 ```bash
 npm run dev
 ```
-The application will be available at `http://localhost:3000`
+The dev server will be available at `http://localhost:3000` (while the Golem-hosted production UI is served at `http://localhost:9006/`).
 
 
 ## Screenshots

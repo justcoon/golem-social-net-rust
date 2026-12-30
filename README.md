@@ -34,10 +34,13 @@ The application follows a granular agent-based architecture, where different asp
 - **User Timeline Updates Stream Agent**: Streams live post updates for a user's timeline using Golem Durable Streams (SSE).
 - **User Chats Updates Stream Agent**: Streams live chat and message updates for a user using Golem Durable Streams (SSE).
 
+#### Web Router Agent
+- **Web Frontend**: An `HttpRouter` agent that serves the compiled Vue frontend (`frontend/dist`) directly at `http://localhost:9006/`, including SPA route fallbacks.
+
 ### Frontend
 The application includes a web-based frontend built with Vue 3, TypeScript, Vite, and Tailwind CSS.
 
-For detailed information on how to set up, build, and run the frontend, including its backend proxy configuration, please refer to the [Frontend README](./frontend/README.md).
+When built and deployed with Golem, the frontend is compiled automatically during `golem build` and served directly by the **Web Frontend** agent at `http://localhost:9006/`. For local frontend development with hot-reload, see the [Frontend README](./frontend/README.md).
 
 ### Key Features
 - **RESTful API** for all social net operations
@@ -82,20 +85,26 @@ All core agents (User, User Index, Post, User Posts, User Timeline) have their s
 ## Quick Start
 
 1. **Prerequisites**:
-    - Install [Golem CLI](https://learn.golem.cloud/cli) (version 1.6.1+)
+    - Install [Golem CLI](https://learn.golem.cloud/cli) (version 1.6.6+)
     - [Running Golem Environment](https://learn.golem.cloud/quickstart#running-golem)
+    - Node.js (version 18+) and npm (for building the frontend during `golem build`)
 
    See [Golem Quickstart](https://learn.golem.cloud/quickstart) for more information.
 
 
-2. **Build and Deploy**:
+2. **Install Frontend Dependencies, Build, and Deploy**:
    ```bash
-   # Build all components
-   golem-cli build
-   
+   # Install frontend dependencies (first time)
+   (cd frontend && npm install)
+
+   # Build all components (includes Vite frontend build)
+   golem build
+
    # Deploy to Golem
-   golem-cli deploy
+   golem deploy
    ```
+
+   Once deployed, open `http://localhost:9006/` in your browser to access the web UI.
 
 3. **Import Sample Data**:
    For information on importing sample data, see the [Data README](./data/README.md).
